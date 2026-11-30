@@ -1,4 +1,3 @@
-"""Retriever-score refusal gate. Thresholds are configuration, not universal truth."""
 import os
 
 def should_refuse(results, retriever='hybrid', threshold=None):
