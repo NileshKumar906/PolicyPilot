@@ -9,7 +9,6 @@ def approx_tokens(text: str) -> int:
 def split_long_text(text: str, max_tokens: int = 320, overlap: int = 45) -> list[str]:
     words = text.split()
     if not words: return []
-    # Word windows are used as a deterministic, dependency-free token approximation.
     window = max(50, int(max_tokens * 0.72))
     stride = max(1, window - int(overlap * 0.72))
     pieces=[]
@@ -22,7 +21,6 @@ def split_long_text(text: str, max_tokens: int = 320, overlap: int = 45) -> list
 def section_chunks(markdown: str, page_title: str, url: str, source_path: str = '', max_tokens: int = 320, overlap: int = 45) -> list[dict]:
     text=markdown.replace('\r\n','\n')
     text=re.sub(r'^---\\n.*?\\n---\\n','',text,flags=re.S)
-    # Build sections based on H2/H3, preserving the full heading path.
     lines=text.splitlines(); current=[]; path=[]; sections=[]
     for line in lines:
         m=re.match(r'^(#{2,3})\s+(.*)$', line)
