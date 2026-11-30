@@ -1,4 +1,3 @@
-"""BM25, local embedding cosine retrieval, and reciprocal-rank hybrid retrieval."""
 import re, json, joblib
 import numpy as np
 from pathlib import Path
@@ -6,7 +5,6 @@ try:
     from rank_bm25 import BM25Okapi
 except ImportError:
     class BM25Okapi:
-        """Small dependency-free BM25 implementation (Okapi variant)."""
         def __init__(self, corpus, k1=1.5, b=0.75):
             from collections import Counter
             self.corpus=corpus; self.k1=k1; self.b=b; self.n=len(corpus)
