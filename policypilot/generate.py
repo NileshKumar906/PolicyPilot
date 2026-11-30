@@ -1,4 +1,3 @@
-"""Grounded generation with source citation parsing; falls back to extractive response."""
 import re, os
 from .config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
 
@@ -6,7 +5,6 @@ SYSTEM_PROMPT='''You are PolicyPilot, a cautious handbook assistant. Answer only
 
 def extractive_answer(question, passages):
     if not passages: return "I couldn't find this in the documents."
-    # An intentionally conservative fallback: show the retrieved passage(s) rather than fabricate a synthesis.
     return 'I found these potentially relevant passages, but no LLM is configured to synthesize them:\n\n' + '\n\n'.join(f'[{i}] {p["text"][:700]}' for i,p in enumerate(passages,1))
 
 def generate_answer(question, passages):
