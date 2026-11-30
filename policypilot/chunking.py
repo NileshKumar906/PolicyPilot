@@ -1,4 +1,3 @@
-"""Markdown section-aware chunking utilities."""
 import re
 from typing import Iterable
 
