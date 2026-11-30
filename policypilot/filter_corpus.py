@@ -1,4 +1,3 @@
-"""Copy a relevant handbook subset from cloned GitLab repo to the indexed raw directory."""
 from pathlib import Path
 import shutil
 SRC=Path('data/raw/gitlab-handbook/doc'); OUT=Path('data/raw/handbook_subset')
