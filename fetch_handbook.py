@@ -1,6 +1,3 @@
-"""Fetch the public GitLab handbook repository (shallow clone) for local subset filtering.
-Requires git and internet access. Clone is intentionally separate from the app runtime.
-"""
 import subprocess, sys
 from pathlib import Path
 DEST=Path('data/raw/gitlab-handbook')
